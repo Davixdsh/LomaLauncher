@@ -24,7 +24,7 @@ internal class Minecraft
         if (baixar)
         {
             AnsiConsole.MarkupLine(
-                $"[yellow]Baixando Minecraft [/][white]{versao}[/]");
+                $"[yellow]{Localization.DownloadingMinecraft} [/][white]{Markup.Escape(versao)}[/]");
 
             jogo = await launcher.InstallAndBuildProcessAsync(
                 versao,
@@ -33,7 +33,7 @@ internal class Minecraft
         else
         {
             AnsiConsole.MarkupLine(
-                $"[yellow]Construindo processo da [/][white]{versao}[/]");
+                $"[yellow]{Localization.PreparingMinecraft} [/][white]{Markup.Escape(versao)}[/]");
 
             jogo = await launcher.BuildProcessAsync(
                 versao,
@@ -42,7 +42,7 @@ internal class Minecraft
 
         AnsiConsole.Status()
             .Start(
-                $"Iniciando Minecraft {versao}",
+                Localization.StartingMinecraft(versao),
                 ctx =>
                 {
                     Thread.Sleep(2000);
@@ -55,7 +55,7 @@ internal class Minecraft
         var versoes = await launcher.GetAllVersionsAsync();
 
         var selecao = new SelectionPrompt<string>()
-            .Title("[white bold]Selecione a versão[/]");
+            .Title(Localization.SelectVersionTitle);
 
         foreach (var versao in versoes)
         {
