@@ -5,58 +5,34 @@ class Program
 {
     public static async Task Main()
     {
-        MSession sessao;
-
         var minecraft = new Minecraft();
-        var minecraftAuth = new MinecraftAuth();
-        var minecraftSkin = new MinecraftSkin();
 
         AnsiConsole.MarkupLine(
             "[green]Bem-vindo ao [/][white]LomaLauncher![/]");
 
-        var fazerLogin =
-            Menus.Confirmar("Deseja logar na Microsoft?");
+        string nome;
 
-        if (fazerLogin)
+        do
         {
-            sessao = await minecraftAuth.FazerLogin();
+            nome = Menus.Perguntar(
+                "Qual o nome do [green]perfil local[/]: ").Trim();
 
-            AnsiConsole.MarkupLine(
-                $"[white]Você está logado como[/] [green]{sessao.Username}[/]");
-
-            var escolherSkin =
-                Menus.Confirmar("Deseja escolher uma skin?");
-
-            if (escolherSkin)
+            if (string.IsNullOrWhiteSpace(nome))
             {
-                var arquivo = minecraftSkin.EscolherArquivo();
-
-                if (arquivo != null)
-                {
-                    AnsiConsole.MarkupLine(
-                        $"[green]Skin selecionada:[/] {arquivo}");
-
-                    var adicionarConta = Menus.Confirmar(
-                        "Deseja adicionar esta skin à sua conta Microsoft?");
-
-                    if (adicionarConta)
-                    {
-                        AnsiConsole.MarkupLine(
-                            "[yellow]O upload da skin será configurado na próxima etapa.[/]");
-                    }
-                }
+                AnsiConsole.MarkupLine(
+                    "[red]O nome do perfil não pode ficar vazio.[/]");
             }
         }
-        else
-        {
-            var nome = Menus.Perguntar(
-                "Qual o nome do [green]perfil[/]: ");
+        while (string.IsNullOrWhiteSpace(nome));
 
-            sessao = MSession.CreateOfflineSession(nome);
+        var sessao = MSession.CreateOfflineSession(nome);
 
-            AnsiConsole.MarkupLine(
-                "[yellow]Você está jogando no modo offline.[/]");
-        }
+        AnsiConsole.MarkupLine(
+            $"[yellow]Perfil local criado:[/] [green]{sessao.Username}[/]");
+
+        AnsiConsole.MarkupLine(
+            "[yellow]Este launcher não autentica contas Microsoft. " +
+            "O perfil local só funciona em ambientes que aceitam sessões offline.[/]");
 
         var memoria = Menus.EscolherMemoria();
 
