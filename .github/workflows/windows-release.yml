@@ -36,13 +36,13 @@ jobs:
         run: dotnet --info
 
       - name: Restore dependencies
-        run: dotnet restore .\LomaLauncher.sln --runtime win-x64
+        run: dotnet restore .\LomaLauncher.sln
 
       - name: Build solution
-        run: dotnet build .\LomaLauncher.sln --configuration Release --runtime win-x64 --no-restore
+        run: dotnet build .\LomaLauncher.sln --configuration Release --no-restore
 
       - name: Publish self-contained Windows application
-        run: dotnet publish .\LomaLauncher.csproj --configuration Release --runtime win-x64 --self-contained true --no-build --no-restore -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
+        run: dotnet publish .\LomaLauncher.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
 
       - name: Package release ZIP
         shell: pwsh
