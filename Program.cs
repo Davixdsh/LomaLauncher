@@ -7,20 +7,17 @@ class Program
     {
         var minecraft = new Minecraft();
 
-        AnsiConsole.MarkupLine(
-            "[green]Bem-vindo ao [/][white]LomaLauncher![/]");
+        AnsiConsole.MarkupLine(Localization.Welcome);
 
         string nome;
 
         do
         {
-            nome = Menus.Perguntar(
-                "Qual o nome do [green]perfil local[/]: ").Trim();
+            nome = Menus.Perguntar(Localization.LocalProfileNamePrompt).Trim();
 
             if (string.IsNullOrWhiteSpace(nome))
             {
-                AnsiConsole.MarkupLine(
-                    "[red]O nome do perfil não pode ficar vazio.[/]");
+                AnsiConsole.MarkupLine(Localization.EmptyProfileName);
             }
         }
         while (string.IsNullOrWhiteSpace(nome));
@@ -28,21 +25,18 @@ class Program
         var sessao = MSession.CreateOfflineSession(nome);
 
         AnsiConsole.MarkupLine(
-            $"[yellow]Perfil local criado:[/] [green]{sessao.Username}[/]");
+            $"[yellow]{Localization.LocalProfileCreated}[/] [green]{Markup.Escape(sessao.Username)}[/]");
 
-        AnsiConsole.MarkupLine(
-            "[yellow]Este launcher não autentica contas Microsoft. " +
-            "O perfil local só funciona em ambientes que aceitam sessões offline.[/]");
+        AnsiConsole.MarkupLine(Localization.OfflineSessionNotice);
 
         var memoria = Menus.EscolherMemoria();
 
         AnsiConsole.MarkupLine(
-            $"[white]RAM selecionada:[/] [green]{memoria / 1024} GB[/]");
+            $"{Localization.MemorySelected} [green]{memoria / 1024} GB[/]");
 
         var versao = await minecraft.PerguntarVersao();
 
-        var baixar = Menus.Confirmar(
-            "Deseja baixar a versão se não tiver baixada?");
+        var baixar = Menus.Confirmar(Localization.DownloadVersionQuestion);
 
         await minecraft.AbrirMinecraft(
             sessao,
