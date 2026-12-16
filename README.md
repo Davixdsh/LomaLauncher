@@ -1,10 +1,16 @@
 # LomaLauncher
 
+**Current version: 0.1.0** · Windows 10/11 · x64 · Single-file executable
+
 A lightweight, terminal-based launcher for **Minecraft: Java Edition** on Windows, built with **C# and .NET 10**.
 
 LomaLauncher creates a local offline profile, lets the user choose a Minecraft release and memory allocation, downloads game files when requested, and starts the game.
 
-**Automatic interface language:** LomaLauncher detects the Windows preferred display language at startup. Portuguese Windows settings select Portuguese; other languages currently use English as the fallback. No separate language configuration is required.
+**Download:** [LomaLauncher.exe — v0.1.0](https://github.com/Davixdsh/LomaLauncher/releases/download/v0.1.0/LomaLauncher.exe)
+
+The release is distributed as one self-contained executable. Download the EXE and run it directly; there is no ZIP to extract and no separate .NET Runtime installation required.
+
+**Automatic interface language:** LomaLauncher detects the Windows preferred display language at startup. Portuguese Windows settings select Portuguese; other languages currently use English as the fallback.
 
 > **Authentication notice:** LomaLauncher does not support Microsoft account sign-in. It creates a local offline session only. This does not authenticate ownership of Minecraft or provide access to online services and servers that require an authenticated Microsoft/Minecraft account. Offline sessions work only in environments that explicitly allow them.
 
@@ -14,6 +20,7 @@ LomaLauncher creates a local offline profile, lets the user choose a Minecraft r
 
 ## Features
 
+- Single-file, self-contained Windows x64 executable.
 - Automatically selects Portuguese or English based on the Windows preferred UI language.
 - Creates a local offline profile using a name entered by the user.
 - Lets users select available Minecraft Java Edition release versions.
@@ -21,6 +28,18 @@ LomaLauncher creates a local offline profile, lets the user choose a Minecraft r
 - Can download a selected version when it is not already installed.
 - Can build the launch process for a version that is already installed.
 - Terminal-based interface powered by Spectre.Console.
+
+## Latest release
+
+| Item | Value |
+|---|---|
+| Version | **0.1.0** |
+| Platform | Windows 10/11 x64 |
+| Download | [LomaLauncher.exe](https://github.com/Davixdsh/LomaLauncher/releases/download/v0.1.0/LomaLauncher.exe) |
+| Package | One self-contained EXE |
+| .NET Runtime | Included |
+
+See the [GitHub Releases page](https://github.com/Davixdsh/LomaLauncher/releases) for published versions.
 
 ## Language selection
 
@@ -39,12 +58,17 @@ Additional translations can be added later without changing the launcher workflo
 
 ## Requirements
 
-- Windows.
-- .NET 10 SDK.
+To run the published executable:
+
+- Windows 10 or Windows 11, 64-bit.
 - Internet access when downloading game files.
 - An environment that permits offline sessions. Offline profiles do not replace a valid Minecraft account or grant authenticated online access.
 
-## Build and run
+To build from source:
+
+- .NET 10 SDK.
+
+## Build from source
 
 Clone the repository:
 
@@ -73,12 +97,13 @@ dotnet run --project LomaLauncher.csproj
 
 ## How to use
 
-1. Start LomaLauncher.
-2. Enter a name for the local profile.
-3. Choose the amount of memory to allocate.
-4. Select a Minecraft release version.
-5. Choose whether the launcher should download the version if it is not installed.
-6. LomaLauncher builds and starts the game process.
+1. Download `LomaLauncher.exe` from the [latest release](https://github.com/Davixdsh/LomaLauncher/releases/latest).
+2. Run the executable on Windows 10/11 x64.
+3. Enter a name for the local profile.
+4. Choose the amount of memory to allocate.
+5. Select a Minecraft release version.
+6. Choose whether the launcher should download the version if it is not installed.
+7. LomaLauncher builds and starts the game process.
 
 ## Main dependencies
 
