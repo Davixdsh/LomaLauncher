@@ -1,4 +1,5 @@
 name: LomaLauncher Windows Release
+# Triggered by workflow updates; use workflow_dispatch for subsequent version releases.
 
 on:
   push:
