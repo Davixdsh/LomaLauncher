@@ -1,0 +1,78 @@
+name: LomaLauncher Windows Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/windows-release.yml
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag (for example, v0.1.1)
+        required: true
+        default: v0.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build Windows x64 and publish release
+    runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.version || 'v0.1.0' }}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Show .NET SDK information
+        run: dotnet --info
+
+      - name: Restore dependencies
+        run: dotnet restore .\LomaLauncher.sln --runtime win-x64
+
+      - name: Build solution
+        run: dotnet build .\LomaLauncher.sln --configuration Release --runtime win-x64 --no-restore
+
+      - name: Publish self-contained Windows application
+        run: dotnet publish .\LomaLauncher.csproj --configuration Release --runtime win-x64 --self-contained true --no-build --no-restore -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
+
+      - name: Package release ZIP
+        shell: pwsh
+        run: |
+          if (-not (Test-Path ".\publish\LomaLauncher.exe")) {
+            throw "LomaLauncher.exe was not produced by dotnet publish."
+          }
+
+          Compress-Archive -Path ".\publish\*" -DestinationPath ".\LomaLauncher-win-x64.zip" -Force
+
+          $package = Get-Item ".\LomaLauncher-win-x64.zip"
+          Write-Host "Created $($package.Name) ($($package.Length) bytes)"
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: main
+          name: LomaLauncher ${{ env.RELEASE_TAG }}
+          body: |
+            Initial Windows x64 release of LomaLauncher.
+
+            - Self-contained Windows x64 package; .NET runtime is included.
+            - Terminal interface with Portuguese/English automatic language selection.
+            - Uses a local offline profile; Microsoft account authentication is not included.
+
+            This is an early pre-release. Please report issues in the repository.
+          files: LomaLauncher-win-x64.zip
+          fail_on_unmatched_files: true
+          prerelease: true
+          generate_release_notes: true
