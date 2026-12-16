@@ -25,7 +25,7 @@ class Program
         var sessao = MSession.CreateOfflineSession(nome);
 
         AnsiConsole.MarkupLine(
-            $"[yellow]{Localization.LocalProfileCreated}[/] [green]{Markup.Escape(sessao.Username)}[/]");
+            $"[yellow]{Localization.LocalProfileCreated}[/] [green]{Markup.Escape(sessao.Username ?? nome)}[/]");
 
         AnsiConsole.MarkupLine(Localization.OfflineSessionNotice);
 
