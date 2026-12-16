@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using Spectre.Console;
 
 class Menus
@@ -13,23 +12,10 @@ class Menus
         return AnsiConsole.Confirm(texto);
     }
 
-    public static async Task<string> Escolher(
-        ReadOnlyCollection<string> versoes,
-        string titulo)
-    {
-        var selecao = new SelectionPrompt<string>()
-            .Title(titulo);
-
-        foreach (var versao in versoes)
-            selecao.AddChoice(versao);
-
-        return AnsiConsole.Prompt(selecao);
-    }
-
     public static int EscolherMemoria()
     {
         var opcoes = new SelectionPrompt<string>()
-            .Title("[white bold]Quanto de RAM deseja usar?[/]");
+            .Title(Localization.MemoryQuestion);
 
         opcoes.AddChoice("2 GB");
         opcoes.AddChoice("4 GB");
