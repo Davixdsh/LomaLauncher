@@ -39,28 +39,28 @@ LomaLauncher provides a simple command-line workflow for signing in, choosing a 
 
 Clone the repository:
 
-\`\`\`bash
+~~~bash
 git clone https://github.com/Davixdsh/LomaLauncher.git
 cd LomaLauncher
-\`\`\`
+~~~
 
 Restore dependencies:
 
-\`\`\`bash
+~~~bash
 dotnet restore LomaLauncher.sln
-\`\`\`
+~~~
 
 Build:
 
-\`\`\`bash
+~~~bash
 dotnet build LomaLauncher.sln --configuration Release
-\`\`\`
+~~~
 
 Run:
 
-\`\`\`bash
+~~~bash
 dotnet run --project LomaLauncher.csproj
-\`\`\`
+~~~
 
 ### How to use
 
@@ -117,28 +117,28 @@ O objetivo é oferecer um fluxo simples para autenticar uma conta Microsoft, esc
 
 Clone o repositório:
 
-\`\`\`bash
+~~~bash
 git clone https://github.com/Davixdsh/LomaLauncher.git
 cd LomaLauncher
-\`\`\`
+~~~
 
 Restaure as dependências:
 
-\`\`\`bash
+~~~bash
 dotnet restore LomaLauncher.sln
-\`\`\`
+~~~
 
 Compile:
 
-\`\`\`bash
+~~~bash
 dotnet build LomaLauncher.sln --configuration Release
-\`\`\`
+~~~
 
 Execute:
 
-\`\`\`bash
+~~~bash
 dotnet run --project LomaLauncher.csproj
-\`\`\`
+~~~
 
 ### Como utilizar
 
