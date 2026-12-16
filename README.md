@@ -2,7 +2,9 @@
 
 A lightweight, terminal-based launcher for **Minecraft: Java Edition** on Windows, built with **C# and .NET 10**.
 
-LomaLauncher provides a simple command-line workflow for signing in, choosing a Minecraft release, selecting memory allocation, downloading game files when needed, and starting the game.
+LomaLauncher creates a local offline profile, lets the user choose a Minecraft release and memory allocation, downloads game files when requested, and starts the game.
+
+> **Authentication notice:** LomaLauncher does not support Microsoft account sign-in. It creates a local offline session only. This does not authenticate ownership of Minecraft or provide access to online services and servers that require an authenticated Microsoft/Minecraft account. Offline sessions work only in environments that explicitly allow them.
 
 > **Independent project notice:** LomaLauncher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of its respective owner.
 
@@ -14,26 +16,25 @@ LomaLauncher provides a simple command-line workflow for signing in, choosing a 
 
 ### Features
 
-- Microsoft account sign-in through the CmlLib authentication library.
-- Offline profile option for environments that allow offline sessions.
+- Creates a local offline profile using a name entered by the user.
 - Selection from the available Minecraft Java Edition release versions.
 - Memory allocation presets from 2 GB to 12 GB.
 - Option to download a selected version when it is not already installed.
 - Option to build the launch process for a version that is already installed.
-- Local PNG skin-file selection.
+- Terminal-based interface powered by Spectre.Console.
 
-### Current limitations
+### Not supported
 
-- Selecting a skin file is implemented, but uploading that skin to a Microsoft account is **not implemented yet**.
-- The launcher currently targets Windows; it is not a Minecraft Bedrock launcher.
-- Offline profiles are not Microsoft authentication and are not a way to bypass Minecraft ownership or server authentication. They only work in environments that explicitly allow offline sessions.
+- Microsoft account sign-in and Microsoft authentication.
+- Online services or multiplayer servers that require an authenticated Minecraft account.
+- Skin selection or skin upload. The previous skin-file selection flow was removed because it did not upload or apply the selected skin.
 
 ### Requirements
 
 - Windows.
 - .NET 10 SDK.
-- Internet access for Microsoft sign-in and downloading game files.
-- A valid Minecraft: Java Edition entitlement for normal authenticated gameplay.
+- Internet access when downloading game files.
+- An environment that permits offline sessions. Offline profiles do not replace a valid Minecraft account or grant authenticated online access.
 
 ### Build and run
 
@@ -65,17 +66,15 @@ dotnet run --project LomaLauncher.csproj
 ### How to use
 
 1. Start LomaLauncher.
-2. Choose whether to sign in with a Microsoft account or use an offline profile where permitted.
-3. If signed in, you can select a local PNG skin file. Skin upload is not available yet.
-4. Choose the amount of memory to allocate.
-5. Select a Minecraft release version.
-6. Choose whether the launcher should download the version if it is not installed.
-7. LomaLauncher builds and starts the game process.
+2. Enter a name for the local profile.
+3. Choose the amount of memory to allocate.
+4. Select a Minecraft release version.
+5. Choose whether the launcher should download the version if it is not installed.
+6. LomaLauncher builds and starts the game process.
 
 ### Main dependencies
 
 - [CmlLib.Core](https://www.nuget.org/packages/CmlLib.Core/)
-- [CmlLib.Core.Auth.Microsoft](https://www.nuget.org/packages/CmlLib.Core.Auth.Microsoft/)
 - [Spectre.Console](https://www.nuget.org/packages/Spectre.Console/)
 
 See the project file for the exact package versions.
@@ -88,30 +87,33 @@ See the project file for the exact package versions.
 
 O LomaLauncher é um launcher leve, executado pelo terminal, para **Minecraft: Java Edition** no Windows. Ele é desenvolvido em **C# com .NET 10**.
 
-O objetivo é oferecer um fluxo simples para autenticar uma conta Microsoft, escolher uma versão do Minecraft, definir a memória RAM, baixar os arquivos necessários e iniciar o jogo.
+O LomaLauncher cria um perfil local offline, permite escolher uma versão release do Minecraft e a quantidade de memória RAM, baixa os arquivos do jogo quando solicitado e inicia o processo.
+
+> **Aviso sobre autenticação:** o LomaLauncher não oferece login nem autenticação com conta Microsoft. Ele cria somente uma sessão local offline. Isso não autentica a propriedade do Minecraft nem permite acessar serviços online ou servidores que exijam uma conta Microsoft/Minecraft autenticada. Sessões offline só funcionam em ambientes que as aceitam explicitamente.
+
+> **Aviso sobre a marca:** o LomaLauncher não é um produto oficial do Minecraft e não é aprovado nem associado à Mojang ou à Microsoft. Minecraft é uma marca registrada de seu respectivo proprietário.
 
 ### Funcionalidades
 
-- Login com conta Microsoft por meio da biblioteca de autenticação CmlLib.
-- Opção de perfil offline em ambientes que permitem sessões offline.
+- Criação de perfil local offline com um nome escolhido pelo usuário.
 - Seleção entre as versões release disponíveis do Minecraft Java Edition.
 - Opções de memória RAM de 2 GB a 12 GB.
 - Opção de baixar uma versão quando ela ainda não estiver instalada.
 - Opção de iniciar uma versão que já esteja instalada.
-- Seleção de um arquivo de skin local no formato PNG.
+- Interface de terminal utilizando Spectre.Console.
 
-### Limitações atuais
+### O que não é oferecido
 
-- A seleção do arquivo de skin está implementada, mas o envio da skin para a conta Microsoft **ainda não foi implementado**.
-- Atualmente, o launcher é voltado ao Windows e não é um launcher de Minecraft Bedrock.
-- O perfil offline não equivale à autenticação Microsoft e não serve para contornar a licença do Minecraft ou a autenticação de servidores. Ele só funciona em ambientes que permitem explicitamente sessões offline.
+- Login ou autenticação de conta Microsoft.
+- Serviços online ou servidores multiplayer que exijam uma conta Minecraft autenticada.
+- Seleção ou envio de skins. A etapa antiga de seleção de arquivo foi removida porque não enviava nem aplicava a skin escolhida.
 
 ### Requisitos
 
 - Windows.
 - SDK do .NET 10.
-- Acesso à internet para login Microsoft e download dos arquivos do jogo.
-- Uma licença válida de Minecraft: Java Edition para jogar normalmente com autenticação.
+- Acesso à internet para baixar os arquivos do jogo.
+- Um ambiente que permita sessões offline. Perfis offline não substituem uma conta Minecraft válida nem concedem acesso online autenticado.
 
 ### Compilar e executar
 
@@ -143,12 +145,18 @@ dotnet run --project LomaLauncher.csproj
 ### Como utilizar
 
 1. Inicie o LomaLauncher.
-2. Escolha entre entrar com uma conta Microsoft ou utilizar um perfil offline em um ambiente que permita esse tipo de sessão.
-3. Após o login, você poderá selecionar um arquivo PNG de skin. O envio para a conta ainda não está disponível.
-4. Escolha a quantidade de memória RAM.
-5. Selecione uma versão release do Minecraft.
-6. Escolha se deseja baixar a versão caso ela ainda não esteja instalada.
-7. O launcher prepara e inicia o processo do jogo.
+2. Informe um nome para o perfil local.
+3. Escolha a quantidade de memória RAM.
+4. Selecione uma versão release do Minecraft.
+5. Escolha se deseja baixar a versão caso ela ainda não esteja instalada.
+6. O launcher prepara e inicia o processo do jogo.
+
+### Dependências principais
+
+- [CmlLib.Core](https://www.nuget.org/packages/CmlLib.Core/)
+- [Spectre.Console](https://www.nuget.org/packages/Spectre.Console/)
+
+Consulte o arquivo do projeto para conferir as versões exatas dos pacotes.
 
 ---
 
@@ -162,9 +170,9 @@ Project copyright information is provided in [COPYRIGHT](COPYRIGHT).
 
 ## Contributing / Contribuindo
 
-Contributions, bug reports, and suggestions are welcome. Before opening a pull request, describe the change clearly and make sure it does not introduce proprietary Minecraft assets or credentials.
+Contributions, bug reports, and suggestions are welcome. Please describe changes clearly and do not submit proprietary Minecraft assets, credentials, or authentication tokens.
 
-Contribuições, relatos de erros e sugestões são bem-vindos. Antes de abrir um pull request, descreva a alteração e verifique se ela não inclui arquivos proprietários do Minecraft ou credenciais.
+Contribuições, relatos de erros e sugestões são bem-vindos. Descreva as alterações claramente e não envie arquivos proprietários do Minecraft, credenciais ou tokens de autenticação.
 
 ## Disclaimer / Aviso
 
