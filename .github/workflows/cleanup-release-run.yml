@@ -1,0 +1,30 @@
+name: Cleanup completed release build run
+
+on:
+  workflow_run:
+    workflows:
+      - LomaLauncher Windows Release
+    types:
+      - completed
+
+permissions:
+  actions: write
+
+jobs:
+  delete-build-run:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the completed release build run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const runId = context.payload.workflow_run.id;
+
+            await github.rest.actions.deleteWorkflowRun({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: runId
+            });
+
+            core.info(`Deleted completed release build run ${runId}.`);
